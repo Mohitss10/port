@@ -1,0 +1,239 @@
+@import "tailwindcss";
+
+/* ============================================
+   DESIGN TOKENS — Tailwind v4 @theme
+   NEW ACCENT: Electric Indigo/Violet (#6366f1)
+   Works beautifully on both dark & light themes
+   ============================================ */
+@theme {
+  --color-accent:     #6366f1;   /* Indigo-500 */
+  --color-accent-dim: #4f46e5;   /* Indigo-600 */
+  --color-accent-soft:#818cf8;   /* Indigo-400 — lighter tint for text on dark */
+
+  --color-bg-primary:   #0d0f14;
+  --color-bg-secondary: #131720;
+  --color-bg-card:      #171b25;
+
+  --color-text-primary:   #f0f2f8;
+  --color-text-secondary: #8b92a9;
+
+  --font-sans:    'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:    'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
+}
+
+/* ============================================
+   CSS CUSTOM PROPERTIES (runtime theme swap)
+   ============================================ */
+:root {
+  --bg-primary:    #0d0f14;
+  --bg-secondary:  #131720;
+  --bg-card:       #171b25;
+  --text-primary:  #f0f2f8;
+  --text-secondary:#8b92a9;
+  --border-subtle: rgba(255,255,255,0.08);
+  --dot-color:     rgba(255,255,255,0.045);
+  --scrollbar-track: #0d0f14;
+  --accent:        #6366f1;
+  --accent-dim:    #4f46e5;
+  --accent-soft:   #818cf8;
+  --accent-rgb:    99,102,241;
+}
+
+html[data-theme="light"] {
+  --bg-primary:    #f5f7ff;    /* very faint indigo-white */
+  --bg-secondary:  #eceffe;    /* lightest indigo-tinted bg */
+  --bg-card:       #ffffff;
+  --text-primary:  #0f1117;
+  --text-secondary:#5a6072;
+  --border-subtle: rgba(0,0,0,0.08);
+  --dot-color:     rgba(99,102,241,0.08);
+  --scrollbar-track: #eceffe;
+  --accent:        #4f46e5;    /* slightly darker for contrast on white */
+  --accent-dim:    #3730a3;
+  --accent-soft:   #6366f1;
+  --accent-rgb:    79,70,229;
+}
+
+/* ============================================
+   GLOBAL BASE
+   ============================================ */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  line-height: 1.6;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* ── Tailwind class → CSS var bridges ── */
+html[data-theme="light"] .bg-bg-primary   { background-color: #f5f7ff  !important; }
+html[data-theme="light"] .bg-bg-secondary { background-color: #eceffe  !important; }
+html[data-theme="light"] .bg-bg-card      { background-color: #ffffff   !important; }
+html[data-theme="light"] .text-text-primary   { color: #0f1117  !important; }
+html[data-theme="light"] .text-text-secondary { color: #5a6072  !important; }
+
+/* Border overrides */
+html[data-theme="light"] .border-white\/\[0\.08\] { border-color: rgba(0,0,0,0.09) !important; }
+html[data-theme="light"] .border-white\/\[0\.07\] { border-color: rgba(0,0,0,0.08) !important; }
+html[data-theme="light"] .border-white\/\[0\.1\]  { border-color: rgba(0,0,0,0.10) !important; }
+html[data-theme="light"] .border-white\/\[0\.12\] { border-color: rgba(0,0,0,0.11) !important; }
+html[data-theme="light"] .border-white\/\[0\.15\] { border-color: rgba(0,0,0,0.13) !important; }
+html[data-theme="light"] .border-white\/\[0\.2\]  { border-color: rgba(0,0,0,0.15) !important; }
+
+html[data-theme="light"] .bg-white\/\[0\.04\] { background-color: rgba(0,0,0,0.03) !important; }
+html[data-theme="light"] .bg-white\/\[0\.05\] { background-color: rgba(0,0,0,0.04) !important; }
+html[data-theme="light"] .bg-white\/\[0\.06\] { background-color: rgba(0,0,0,0.05) !important; }
+html[data-theme="light"] .hover\:bg-white\/\[0\.04\]:hover { background-color: rgba(0,0,0,0.04) !important; }
+html[data-theme="light"] .hover\:bg-white\/\[0\.05\]:hover { background-color: rgba(0,0,0,0.05) !important; }
+html[data-theme="light"] .hover\:bg-white\/\[0\.06\]:hover { background-color: rgba(0,0,0,0.06) !important; }
+html[data-theme="light"] .hover\:border-white\/\[0\.15\]:hover { border-color: rgba(0,0,0,0.13) !important; }
+html[data-theme="light"] .hover\:border-white\/\[0\.2\]:hover  { border-color: rgba(0,0,0,0.16) !important; }
+html[data-theme="light"] .hover\:text-text-primary:hover { color: #0f1117 !important; }
+
+/* Navbar backdrop */
+html[data-theme="light"] .bg-bg-primary\/90 { background-color: rgba(245,247,255,0.92) !important; }
+html[data-theme="light"] .bg-bg-primary\/97 { background-color: rgba(245,247,255,0.97) !important; }
+
+/* Input fields */
+html[data-theme="light"] input,
+html[data-theme="light"] textarea {
+  background-color: #eceffe !important;
+  color: #0f1117 !important;
+}
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder { color: #9499a8 !important; }
+
+/* Card glow */
+html[data-theme="light"] .card-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(var(--accent-rgb), 0.14),
+    0 8px 32px rgba(0,0,0,0.10),
+    0 0 24px rgba(var(--accent-rgb), 0.07);
+}
+
+/* Code blocks in About */
+html[data-theme="light"] .code-bg {
+  background-color: #eceffe !important;
+  border-color: rgba(99,102,241,0.18) !important;
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--accent-rgb), 0.30);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(var(--accent-rgb), 0.55); }
+
+/* ============================================
+   SELECTION
+   ============================================ */
+::selection {
+  background: rgba(var(--accent-rgb), 0.20);
+  color: var(--accent);
+}
+
+/* ============================================
+   CUSTOM UTILITIES
+   ============================================ */
+
+/* Dot-grid background */
+.dot-grid {
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Gradient accent text */
+.gradient-text {
+  background: linear-gradient(135deg, var(--accent-soft) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle glow on card hover */
+.card-glow {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.2s ease;
+}
+.card-glow:hover {
+  box-shadow:
+    0 0 0 1px rgba(var(--accent-rgb), 0.10),
+    0 8px 32px rgba(0,0,0,0.30),
+    0 0 24px rgba(var(--accent-rgb), 0.07);
+}
+
+/* Section divider line */
+.section-line {
+  height: 1px;
+  background: linear-gradient(to right, var(--accent), transparent);
+  max-width: 48px;
+}
+
+/* Timeline gradient line */
+.timeline-gradient {
+  background: linear-gradient(to bottom, var(--accent) 0%, rgba(var(--accent-rgb),0.15) 60%, transparent 100%);
+}
+
+/* ============================================
+   THEME TOGGLE BUTTON
+   ============================================ */
+.theme-toggle {
+  position: relative;
+  width: 52px;
+  height: 28px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(var(--accent-rgb), 0.35);
+  background: rgba(var(--accent-rgb), 0.08);
+  cursor: pointer;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  flex-shrink: 0;
+}
+.theme-toggle:hover {
+  background: rgba(var(--accent-rgb), 0.16);
+  border-color: rgba(var(--accent-rgb), 0.55);
+}
+.theme-toggle-knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+}
+.theme-toggle-knob.light { transform: translateX(24px); }
+.theme-toggle-icon {
+  width: 12px;
+  height: 12px;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+/* ============================================
+   REDUCED MOTION
+   ============================================ */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}
